@@ -22,8 +22,8 @@ const { normalizar, clasificar, esValida, formatear } = require('@arlhey87/placa
 normalizar(' abc-0123 ');                // 'ABC0123'
 clasificar('ABC-0123');                  // { placa: 'ABC0123', tipo: 'menor_nuevo', oficial: true, provisional: true }
 clasificar('xx');                        // null
-esValida('A1B234');                      // true  (tolerada)
-esValida('A1B234', { estricto: true });  // false (solo formatos oficiales)
+esValida('ABCDEF');                      // true  (tolerada)
+esValida('ABCDEF', { estricto: true });  // false (solo formatos oficiales)
 formatear('12345P');                     // '12-345P'   (null si no es válida)
 ```
 
@@ -46,12 +46,12 @@ Cómo se clasifica una placa (arriba) y cómo encajan los componentes (abajo). L
 ## Formatos reconocidos
 | Tipo | Ejemplos | Norma |
 |---|---|---|
-| `liviano_pesado` | `ABC-123` | DS 017-2008-MTC art. 9.2 |
+| `liviano_pesado` | `ABC-123`, `A1B-234` | DS 017-2008-MTC art. 9.2 (la serie alfanumérica no figura en el texto, pero circula) |
 | `menor_2008` | `AB-1234` | DS 017-2008-MTC art. 9.1 |
 | `menor_nuevo` (provisional) | `ABC-0123`, `XYZ-0001` | DS 021-2024-MTC art. 9.1 (categoría L, 7 caracteres) |
 | `menor_excepcional` (provisional) | `12-345P`, `12-34AB` | RD 006-2026-MTC/18 |
 | `especial` | `EPA-123`, `EEX-123`, `EPA-1234` | DS 017-2008-MTC art. 10 y DS 021-2024-MTC art. 10 |
-| `tolerado` | `A1B-234`, `ABCDEF`, `A12345`, `1234A5` | sin respaldo en el texto leído; `estricto` lo rechaza |
+| `tolerado` | `ABCDEF`, `ABC01L`, `123456`, `1234A5` | sin respaldo en el texto leído; `estricto` lo rechaza |
 
 `formatear` solo pone guion a las oficiales; las toleradas son ambiguas (3+3 o 2+4). El primer carácter de zona es cualquier letra salvo `E` y `Ñ`; los 4 dígitos
 del formato nuevo pueden empezar con cero. **Cronología de las normas, regex, zonas y documentos descargados: [`docs/NORMATIVA.md`](docs/NORMATIVA.md).**
