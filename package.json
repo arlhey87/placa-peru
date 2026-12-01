@@ -1,6 +1,6 @@
 {
   "name": "@arlhey87/placa-peru",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Normalización, validación y clasificación de placas de rodaje de Perú según el Reglamento de Placa Única Nacional de Rodaje (DS 017-2008-MTC y modificatorias).",
   "license": "MIT",
   "main": "./source/index.js",

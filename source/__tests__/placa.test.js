@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { normalizar, clasificar, esValida, formatear } = require('../index');
+const { normalizar, clasificar, esValida, formatear, esCompatible } = require('../index');
 const v = require('./vectores.json');
 
 test('normalizar', () => {
@@ -16,7 +16,7 @@ test('normalizar tolera null y undefined', () => {
 for (const c of v.clasificar) {
   test(`clasificar ${c.entrada}`, () => {
     assert.deepEqual(clasificar(c.entrada), {
-      placa: c.placa, tipo: c.tipo, oficial: c.oficial, provisional: c.provisional,
+      placa: c.placa, tipo: c.tipo, oficial: c.oficial, provisional: c.provisional, categoria: c.categoria,
     });
     assert.equal(formatear(c.entrada), c.formato);
   });
@@ -37,4 +37,8 @@ test('modo estricto solo admite formatos oficiales', () => {
 
 test('sin estricto, los tolerados son validos', () => {
   for (const e of v.estrictoInvalidas) assert.equal(esValida(e), true, e);
+});
+
+test('esCompatible: la categoria indeterminada encaja con cualquiera y sin esperada siempre encaja', () => {
+  for (const [placa, esperada, ok] of v.compatibles) assert.equal(esCompatible(placa, esperada ?? undefined), ok, `${placa} vs ${esperada}`);
 });
