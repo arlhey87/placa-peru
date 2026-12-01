@@ -1,0 +1,38 @@
+{
+  "name": "@arlhey87/placa-peru",
+  "version": "0.1.0",
+  "description": "Normalización, validación y clasificación de placas de rodaje de Perú según el Reglamento de Placa Única Nacional de Rodaje (DS 017-2008-MTC y modificatorias).",
+  "license": "MIT",
+  "main": "./source/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "source/index.js",
+    "source/index.d.ts",
+    "docs/NORMATIVA.md",
+    "docs/diagrams",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "placa",
+    "peru",
+    "validation",
+    "vehiculo",
+    "sunarp",
+    "mtc"
+  ],
+  "author": {
+    "name": "Arlhey Herrera Mendoza",
+    "url": "https://github.com/arlhey87"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arlhey87/placa-peru.git"
+  },
+  "homepage": "https://github.com/arlhey87/placa-peru#readme",
+  "types": "./source/index.d.ts"
+}
